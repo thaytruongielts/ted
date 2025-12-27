@@ -4,7 +4,7 @@ import { SYSTEM_INSTRUCTION } from "../constants";
 import { Feedback } from "../types";
 
 export const getIELTSEvaluation = async (audioBase64: string, question: string): Promise<Feedback> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
   
   const audioPart = {
     inlineData: {
@@ -36,7 +36,7 @@ export const getIELTSEvaluation = async (audioBase64: string, question: string):
 };
 
 export const getSecondaryCorrection = async (previousFeedback: Feedback, newAudioBase64: string): Promise<Feedback> => {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
     
     const audioPart = {
       inlineData: {
